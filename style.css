@@ -1,0 +1,285 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('candy.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.game-container {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.score-container,
+.moves-container,
+.mission-container {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.score-label,
+.moves-label,
+.mission-label {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.score-value,
+.moves-value {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mission-content {
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.mission-fruit {
+    font-size: 20px;
+}
+
+.mission-progress {
+    font-size: 14px;
+    margin-top: 3px;
+    color: #ffeb3b;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 5px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+}
+
+.fruit-cell {
+    aspect-ratio: 1/1;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 24px;
+    user-select: none;
+}
+
+.fruit-cell:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.fruit-cell.selected {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px white;
+}
+
+.fruit-cell.matched {
+    animation: matchedAnimation 0.5s forwards;
+}
+
+@keyframes matchedAnimation {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.controls {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    background: linear-gradient(to right, #FF416C, #FF4B2B);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    padding: 12px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.modal p {
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.mission-completed {
+    color: #4CAF50;
+    font-weight: bold;
+    animation: missionComplete 0.5s ease-in-out;
+}
+
+@keyframes missionComplete {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #ff0000;
+    animation: confettiFall 5s linear forwards;
+    z-index: 99;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .score-container,
+    .moves-container,
+    .mission-container {
+        min-width: 100%;
+    }
+
+    .game-board {
+        gap: 3px;
+        padding: 8px;
+    }
+
+    .fruit-cell {
+        font-size: 18px;
+    }
+
+    .score-value,
+    .moves-value {
+        font-size: 20px;
+    }
+
+    .mission-content {
+        font-size: 16px;
+    }
+}
